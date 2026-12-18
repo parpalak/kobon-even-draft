@@ -1,3 +1,44 @@
+# Kobon problem for even n
+
 Draft public repository for https://arxiv.org/abs/2611.03096 and later results.
 
-The idea of [counterexamples to Conjecture 5.1](counterexamples) is based on https://github.com/lefttosolve2/open-math-agents/pull/275096 and https://github.com/PatricioPortillo/lean-math-results.
+## Upper bound
+
+[better-bound/MANUSCRIPT-RU.md](better-bound/MANUSCRIPT-RU.md) (in Russian) contains a draft proof of the following statements for arrangements of n pseudolines with arbitrary multiplicities, n even:
+
+- a₃ ≤ ⌊n(3n − 7)/9⌋, in the form 3w ≥ n + U, where w = n(n − 2) − 3a₃;
+- a₃ ≤ 93 for n = 18;
+- if 3w = n, the nontrivial boundary components of the phase seam are six-line components with two triple points (Part B, Propositions 1.8, 2.3, 4.1, Corollaries 2.8, 3.1′).
+
+The same bound was also proved by Portillo, with a Lean-checked proof: https://github.com/PatricioPortillo/lean-math-results.
+
+## Counterexamples to Conjecture 5.1
+
+Counterexamples to Conjecture 5.1 of the paper were first found by bjquinn (https://github.com/lefttosolve2/open-math-agents/pull/275096) and Portillo (https://github.com/PatricioPortillo/lean-math-results): 239 triangles at n = 28. Their building block is the six-line seam component described above.
+
+The arrangements in [counterexamples](counterexamples) were obtained by enumerating seam components of this kind near the line at infinity, as classified in the draft, and completing them with the perfect pattern. The table compares Conjecture 5.1 (⌊n(n − 2)/3⌋ - ⌊n/6⌋), the best arrangements found, and the bound ⌊n(3n − 7)/9⌋.
+
+| n | ⌊n(n − 2)/3⌋ - ⌊n/6⌋ | Found | ⌊n(3n − 7)/9⌋ | Comments |
+|---|---|---|---|---|
+| 4–16, 20 | | | | all values coincide |
+| 18 | **93** | 93 | 94 | a₃ ≤ 93 is proved in the draft |
+| 22 | **143** | 143 | 144 | |
+| 24 | **172** | 172 | 173 | |
+| 26 | **204** | 204 | 205 | |
+| 28 | 238 | [239](counterexamples/28.txt) | **239** | 870 arrangements; 845 have non-stretchability certificates ([28-bfp.zip](counterexamples/28-bfp.zip), [verify_bfp.py](counterexamples/verify_bfp.py)), 25 are open |
+| 30 | 275 | [276](counterexamples/30.txt) | **276** | |
+| 32 | 315 | [316](counterexamples/32.txt) | **316** | |
+| 34 | 357 | [358](counterexamples/34.txt) | **358** | |
+| 36 | 402 | **[403](counterexamples/36.txt)** | 404 | |
+| 38 | 450 | [451](counterexamples/38.txt) | **451** | |
+| 40 | 500 | **[501](counterexamples/40.txt)** | 502 | |
+| 42 | 553 | [555](counterexamples/42.txt) | **555** | |
+| 44 | 609 | **[610](counterexamples/44.txt)** | 611 | |
+| 46 | 667 | [669](counterexamples/46.txt) | **669** | |
+| 48 | 728 | [730](counterexamples/48.txt) | **730** | |
+| 50 | 792 | [794](counterexamples/50.txt) | **794** | |
+| 52 | 858 | [860](counterexamples/52.txt) | **860** | |
+| 54 | 927 | **[929](counterexamples/54.txt)** | 930 | |
+| 56 | 999 | [1001](counterexamples/56.txt) | **1001** | |
+| 58 | 1073 | [1076](counterexamples/58.txt) | **1076** | |
+| 60 | 1150 | [1153](counterexamples/60.txt) | **1153** | |
