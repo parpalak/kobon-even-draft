@@ -25,7 +25,7 @@ The arrangements in [counterexamples](counterexamples) were obtained by enumerat
 | 22 | **143** | 143 | 144 | |
 | 24 | **172** | 172 | 173 | |
 | 26 | **204** | 204 | 205 | |
-| 28 | 238 | [239](counterexamples/28.txt) | **239** | 870 arrangements; 845 have non-stretchability certificates ([28-bfp.zip](counterexamples/28-bfp.zip), [verify_bfp.py](counterexamples/verify_bfp.py)), 25 are open |
+| 28 | 238 | [239](counterexamples/28.txt) | **239** | 870 arrangements; 846 have non-stretchability certificates ([28-bfp.zip](counterexamples/28-bfp.zip), [verify_bfp.py](counterexamples/verify_bfp.py)), 24 are open |
 | 30 | 275 | [276](counterexamples/30.txt) | **276** | |
 | 32 | 315 | [316](counterexamples/32.txt) | **316** | |
 | 34 | 357 | [358](counterexamples/34.txt) | **358** | |
@@ -42,3 +42,8 @@ The arrangements in [counterexamples](counterexamples) were obtained by enumerat
 | 56 | 999 | [1001](counterexamples/56.txt) | **1001** | |
 | 58 | 1073 | [1076](counterexamples/58.txt) | **1076** | |
 | 60 | 1150 | [1153](counterexamples/60.txt) | **1153** | |
+| 62 | 1230 | **[1232](counterexamples/62.txt)** | 1233 | |
+
+## Series 20 → 38 → 74 → ...
+
+The draft [20/20-38-74-even-series.md](20/20-38-74-even-series.md) (in Russian, with verification scripts in [20](20)) gives arrangements of N = 18·2^t + 2 lines (20, 38, 74, …) with four triple points and (N(N − 5/2) + 1)/3 triangles, so straight lines attain the value ⌊N(N − 2)/3⌋ − ⌊N/6⌋ of Conjecture 5.1; N = 20 and 38 are checked in exact interval arithmetic, and for larger N an idea of the proof is given.
