@@ -43,6 +43,7 @@ The arrangements in [counterexamples](counterexamples) were obtained by enumerat
 | 58 | 1073 | [1076](counterexamples/58.txt) | **1076** | |
 | 60 | 1150 | [1153](counterexamples/60.txt) | **1153** | |
 | 62 | 1230 | **[1232](counterexamples/62.txt)** | 1233 | |
+| 64 | 1312 | [1315](counterexamples/62.txt) | **1315** | |
 
 ## Series 20 → 38 → 74 → ...
 
