@@ -1,0 +1,23 @@
+# Biquadratic final polynomial for line 3 of 28.txt: elements 0..27 = wires, 28 = infinity.
+# Row: lam x a b c d i (strict) or mu x a b c d = (equality at a triple point); see verify_bfp.py.
+1 6 5 7 19 22 1
+1 6 5 8 13 27 2
+1 6 5 13 19 27 0
+1 7 5 6 27 28 0
+1 7 5 8 17 22 0
+1 7 5 8 22 28 2
+1 7 6 19 22 27 2
+1 7 8 22 27 28 1
+1 8 5 6 19 22 2
+1 8 6 7 13 19 2
+2 8 6 7 19 22 2
+1 8 6 7 22 27 2
+1 8 7 13 17 19 1
+1 8 7 19 22 28 1
+1 8 17 19 22 28 0
+1 19 5 6 8 13 1
+1 19 6 7 22 27 0
+1 22 5 6 7 8 1
+1 22 6 8 17 19 2
+1 22 7 13 17 27 2
+1 22 13 17 19 27 2
