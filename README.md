@@ -26,7 +26,7 @@ The arrangements in [counterexamples](counterexamples) were obtained by enumerat
 | 24 | **172** | 172 | 173 | |
 | 26 | **204** | 204 | 205 | |
 | 28 | 238 | [239](counterexamples/28.txt) | **239** | 872 arrangements; 848 have non-stretchability certificates ([28-bfp](counterexamples/28-bfp), checked by [verify_bfp.py](counterexamples/verify_bfp.py)), 24 are open |
-| 30 | 275 | [276](counterexamples/30.txt) | **276** | |
+| 30 | 275 | [276](counterexamples/30.txt) | **276** | 181256 arrangements: [30.zip](counterexamples/30.zip) |
 | 32 | 315 | [316](counterexamples/32.txt) | **316** | |
 | 34 | 357 | [358](counterexamples/34.txt) | **358** | |
 | 36 | 402 | **[403](counterexamples/36.txt)** | 404 | |
