@@ -32,6 +32,14 @@ a_3 \le \begin{cases}
 \end{cases}
 ```
 
+## The coefficient 1/3 is asymptotically sharp
+
+[better-bound/ONE-THIRD-RU.md](better-bound/ONE-THIRD-RU.md) (in Russian) contains a draft proof that the coefficient 1/3 in the bound w ≥ n/3 cannot be improved. For every ε > 0 and all sufficiently large k there is an arrangement of n = 30·3^k + 2 pseudolines with multiplicities at most three and
+
+w ≤ (1/3 + ε)n.
+
+Hence, along these n, the maximum number of triangles is n(3n − 7)/9 − o(n). The result does not claim that 3w − n stays bounded, and it concerns pseudolines only. Two finite statements in the proof are checked by the program in [better-bound/one-third](better-bound/one-third). The construction uses the lattice substitution and the normalized perfect sources from Portillo's work; the best coefficient there is 2/5.
+
 ## Counterexamples to Conjecture 5.1
 
 Counterexamples to Conjecture 5.1 of the paper were first found by bjquinn (https://github.com/lefttosolve2/open-math-agents/pull/275096) and Portillo (https://github.com/PatricioPortillo/lean-math-results): 239 triangles at n = 28. Their building block is the six-line seam component described above.
