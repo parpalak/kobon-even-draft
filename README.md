@@ -26,11 +26,9 @@ The arrangements in [counterexamples](counterexamples) were obtained by enumerat
 
 | n | ⌊n(n − 2)/3⌋ - ⌊n/6⌋ | Found | ⌊(n(3n − 7) − 2)/9⌋ | Comments |
 |---|---|---|---|---|
-| 4–16, 20 | | | | all values coincide |
-| 18 | **93** | 93 | **93** | |
+| 4–20,26 | | | | all values coincide |
 | 22 | **143** | 143 | 144 | |
 | 24 | **172** | 172 | 173 | |
-| 26 | **204** | 204 | **204** | |
 | 28 | 238 | [239](counterexamples/28.txt) | **239** | 872 arrangements; 848 have non-stretchability certificates ([28-bfp](counterexamples/28-bfp), checked by [verify_bfp.py](counterexamples/verify_bfp.py)), 24 are open |
 | 30 | 275 | [276](counterexamples/30.txt) | **276** | 181256 arrangements: [30.zip](counterexamples/30.zip) |
 | 32 | 315 | [316](counterexamples/32.txt) | **316** | |
