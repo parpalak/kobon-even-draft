@@ -1,0 +1,4 @@
+__pycache__/
+# about 31 MB, recreated by check.py --n 40 --search
+refutations/40/
+refutations/40.json
