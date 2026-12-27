@@ -18,24 +18,38 @@ a₃ ≤ ⌊(n(3n − 7) − 2)/9⌋.
 
 This lowers the bound above by one exactly when n ≡ 0 or 8 (mod 18). In particular, the case 3w = n is impossible for n ≥ 10.
 
+[better-bound/EXCESS-TWO-RU.md](better-bound/EXCESS-TWO-RU.md) (in Russian) treats the next case, 3w = n + 2, which is possible only for n ≡ 4 (mod 18). It contains a draft proof that the seam then has one of four explicit forms, and a computer-assisted proof that none of them occurs for n = 22 and n = 40. The programs and the refutations for n = 22 are in [better-bound/excess-two](better-bound/excess-two); the refutations for n = 40 can be recomputed in about 15 minutes. For n = 58 the case 3w = n + 2 does occur.
+
+Together, for even n ≥ 4 and arbitrary multiplicities:
+
+```math
+a_3 \le \begin{cases}
+\left\lfloor \dfrac{n(3n-7)}{9} \right\rfloor, & n = 4, 6, 8, \\[2ex]
+\left\lfloor \dfrac{n(3n-7)-2}{9} \right\rfloor - 1, & n = 22, 40, \\[2ex]
+\left\lfloor \dfrac{n(3n-7)-2}{9} \right\rfloor, & \text{all other even } n \ge 10.
+\end{cases}
+```
+
+For n = 24 the value 173 is excluded by the same method, that is, a₃ ≤ 172; this proof is not written up yet and is not included in the formula.
+
 ## Counterexamples to Conjecture 5.1
 
 Counterexamples to Conjecture 5.1 of the paper were first found by bjquinn (https://github.com/lefttosolve2/open-math-agents/pull/275096) and Portillo (https://github.com/PatricioPortillo/lean-math-results): 239 triangles at n = 28. Their building block is the six-line seam component described above.
 
-The arrangements in [counterexamples](counterexamples) were obtained by enumerating seam components of this kind near the line at infinity, as classified in the draft, and completing them with the perfect pattern. The table compares Conjecture 5.1 (⌊n(n − 2)/3⌋ - ⌊n/6⌋), the best arrangements found, and the bound ⌊(n(3n − 7) − 2)/9⌋ (for n ≥ 10; for n = 4, 6, 8 the bound is ⌊n(3n − 7)/9⌋).
+The arrangements in [counterexamples](counterexamples) were obtained by enumerating seam components of this kind near the line at infinity, as classified in the draft, and completing them with the perfect pattern. The table compares Conjecture 5.1 (⌊n(n − 2)/3⌋ - ⌊n/6⌋), the best arrangements found, and the bound from the previous section.
 
 | n | Conjecture 5.1 | Found | Proven bound | Comments |
 |---|---|---|---|---|
 | 4–20,26 | | | | all values coincide |
-| 22 | **143** | 143 | 144 | |
-| 24 | **172** | 172 | 173 | |
+| 22 | **143** | 143 | **143** | a line added to a perfect arrangement of 21; the bound is [computer-assisted](better-bound/excess-two) |
+| 24 | **172** | 172 | 173 | a line added to a perfect arrangement of 23; 173 is excluded by computation, not written up yet |
 | 28 | 238 | [239](counterexamples/28.txt) | **239** | 872 arrangements; 848 have non-stretchability certificates ([28-bfp](counterexamples/28-bfp), checked by [verify_bfp.py](counterexamples/verify_bfp.py)), 24 are open |
 | 30 | 275 | [276](counterexamples/30.txt) | **276** | 181256 arrangements: [30.zip](counterexamples/30.zip) |
 | 32 | 315 | [316](counterexamples/32.txt) | **316** | |
 | 34 | 357 | [358](counterexamples/34.txt) | **358** | |
 | 36 | 402 | [403](counterexamples/36.txt) | **403** | |
 | 38 | 450 | [451](counterexamples/38.txt) | **451** | |
-| 40 | 500 | **[501](counterexamples/40.txt)** | 502 | |
+| 40 | 500 | [501](counterexamples/40.txt) | **501** | the bound is [computer-assisted](better-bound/excess-two) |
 | 42 | 553 | [555](counterexamples/42.txt) | **555** | |
 | 44 | 609 | [610](counterexamples/44.txt) | **610** | |
 | 46 | 667 | [669](counterexamples/46.txt) | **669** | |
@@ -50,7 +64,7 @@ The arrangements in [counterexamples](counterexamples) were obtained by enumerat
 | 64 | 1312 | [1315](counterexamples/64.txt) | **1315** | |
 | 66 | 1397 | [1400](counterexamples/66.txt) | **1400** | |
 
-Given the draft proofs, the maximum for pseudolines is determined for all even n ≤ 66 except n = 22, 24 and 40, where the gap is one.
+Given the draft proofs and the computations above, the maximum for pseudolines is determined for all even n ≤ 66 except n = 24, where the exclusion of 173 is not published yet.
 
 ## Series 20 → 38 → 74 → ...
 
