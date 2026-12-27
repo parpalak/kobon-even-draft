@@ -40,9 +40,7 @@ The arrangements in [counterexamples](counterexamples) were obtained by enumerat
 
 | n | Conjecture 5.1 | Found | Proven bound | Comments |
 |---|---|---|---|---|
-| 4–20,26 | | | | all values coincide |
-| 22 | **143** | 143 | **143** | a line added to a perfect arrangement of 21; the bound is [computer-assisted](better-bound/excess-two) |
-| 24 | **172** | 172 | **172** | a line added to a perfect arrangement of 23; the bound is [computer-assisted](better-bound/excess-two) |
+| 4–26 | | | | all values coincide |
 | 28 | 238 | [239](counterexamples/28.txt) | **239** | 872 arrangements; 848 have non-stretchability certificates ([28-bfp](counterexamples/28-bfp), checked by [verify_bfp.py](counterexamples/verify_bfp.py)), 24 are open |
 | 30 | 275 | [276](counterexamples/30.txt) | **276** | 181256 arrangements: [30.zip](counterexamples/30.zip) |
 | 32 | 315 | [316](counterexamples/32.txt) | **316** | |
