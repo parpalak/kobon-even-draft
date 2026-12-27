@@ -10,41 +10,49 @@ Draft public repository for https://arxiv.org/abs/2611.03096 and later results.
 - a₃ ≤ 93 for n = 18;
 - if 3w = n, the nontrivial boundary components of the phase seam are six-line components with two triple points (Part B, Propositions 1.8, 2.3, 4.1, Corollaries 2.8, 3.1′).
 
-The same bound was also proved by Portillo, with a Lean-checked proof: https://github.com/PatricioPortillo/lean-math-results.
+The bound a₃ ≤ ⌊n(3n − 7)/9⌋ was also proved by Portillo, with a Lean-checked proof: https://github.com/PatricioPortillo/lean-math-results.
+
+[better-bound/STRICT-BOUND-RU.md](better-bound/STRICT-BOUND-RU.md) (in Russian) continues this draft and contains a draft proof of 3w ≥ n + 2 for all even n ≥ 10 and arbitrary multiplicities, that is,
+
+a₃ ≤ ⌊(n(3n − 7) − 2)/9⌋.
+
+This lowers the bound above by one exactly when n ≡ 0 or 8 (mod 18). In particular, the case 3w = n is impossible for n ≥ 10.
 
 ## Counterexamples to Conjecture 5.1
 
 Counterexamples to Conjecture 5.1 of the paper were first found by bjquinn (https://github.com/lefttosolve2/open-math-agents/pull/275096) and Portillo (https://github.com/PatricioPortillo/lean-math-results): 239 triangles at n = 28. Their building block is the six-line seam component described above.
 
-The arrangements in [counterexamples](counterexamples) were obtained by enumerating seam components of this kind near the line at infinity, as classified in the draft, and completing them with the perfect pattern. The table compares Conjecture 5.1 (⌊n(n − 2)/3⌋ - ⌊n/6⌋), the best arrangements found, and the bound ⌊n(3n − 7)/9⌋.
+The arrangements in [counterexamples](counterexamples) were obtained by enumerating seam components of this kind near the line at infinity, as classified in the draft, and completing them with the perfect pattern. The table compares Conjecture 5.1 (⌊n(n − 2)/3⌋ - ⌊n/6⌋), the best arrangements found, and the bound ⌊(n(3n − 7) − 2)/9⌋ (for n ≥ 10; for n = 4, 6, 8 the bound is ⌊n(3n − 7)/9⌋).
 
-| n | ⌊n(n − 2)/3⌋ - ⌊n/6⌋ | Found | ⌊n(3n − 7)/9⌋ | Comments |
+| n | ⌊n(n − 2)/3⌋ - ⌊n/6⌋ | Found | ⌊(n(3n − 7) − 2)/9⌋ | Comments |
 |---|---|---|---|---|
 | 4–16, 20 | | | | all values coincide |
-| 18 | **93** | 93 | 94 | a₃ ≤ 93 is proved in the draft |
+| 18 | **93** | 93 | **93** | |
 | 22 | **143** | 143 | 144 | |
 | 24 | **172** | 172 | 173 | |
-| 26 | **204** | 204 | 205 | |
+| 26 | **204** | 204 | **204** | |
 | 28 | 238 | [239](counterexamples/28.txt) | **239** | 872 arrangements; 848 have non-stretchability certificates ([28-bfp](counterexamples/28-bfp), checked by [verify_bfp.py](counterexamples/verify_bfp.py)), 24 are open |
 | 30 | 275 | [276](counterexamples/30.txt) | **276** | 181256 arrangements: [30.zip](counterexamples/30.zip) |
 | 32 | 315 | [316](counterexamples/32.txt) | **316** | |
 | 34 | 357 | [358](counterexamples/34.txt) | **358** | |
-| 36 | 402 | **[403](counterexamples/36.txt)** | 404 | |
+| 36 | 402 | [403](counterexamples/36.txt) | **403** | |
 | 38 | 450 | [451](counterexamples/38.txt) | **451** | |
 | 40 | 500 | **[501](counterexamples/40.txt)** | 502 | |
 | 42 | 553 | [555](counterexamples/42.txt) | **555** | |
-| 44 | 609 | **[610](counterexamples/44.txt)** | 611 | |
+| 44 | 609 | [610](counterexamples/44.txt) | **610** | |
 | 46 | 667 | [669](counterexamples/46.txt) | **669** | |
 | 48 | 728 | [730](counterexamples/48.txt) | **730** | |
 | 50 | 792 | [794](counterexamples/50.txt) | **794** | |
 | 52 | 858 | [860](counterexamples/52.txt) | **860** | |
-| 54 | 927 | **[929](counterexamples/54.txt)** | 930 | |
+| 54 | 927 | [929](counterexamples/54.txt) | **929** | |
 | 56 | 999 | [1001](counterexamples/56.txt) | **1001** | |
 | 58 | 1073 | [1076](counterexamples/58.txt) | **1076** | |
 | 60 | 1150 | [1153](counterexamples/60.txt) | **1153** | |
-| 62 | 1230 | **[1232](counterexamples/62.txt)** | 1233 | |
+| 62 | 1230 | [1232](counterexamples/62.txt) | **1232** | |
 | 64 | 1312 | [1315](counterexamples/64.txt) | **1315** | |
 | 66 | 1397 | [1400](counterexamples/66.txt) | **1400** | |
+
+Given the draft proofs, the maximum for pseudolines is determined for all even n ≤ 66 except n = 22, 24 and 40, where the gap is one.
 
 ## Series 20 → 38 → 74 → ...
 
