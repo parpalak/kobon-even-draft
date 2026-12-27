@@ -24,7 +24,7 @@ Counterexamples to Conjecture 5.1 of the paper were first found by bjquinn (http
 
 The arrangements in [counterexamples](counterexamples) were obtained by enumerating seam components of this kind near the line at infinity, as classified in the draft, and completing them with the perfect pattern. The table compares Conjecture 5.1 (⌊n(n − 2)/3⌋ - ⌊n/6⌋), the best arrangements found, and the bound ⌊(n(3n − 7) − 2)/9⌋ (for n ≥ 10; for n = 4, 6, 8 the bound is ⌊n(3n − 7)/9⌋).
 
-| n | ⌊n(n − 2)/3⌋ - ⌊n/6⌋ | Found | ⌊(n(3n − 7) − 2)/9⌋ | Comments |
+| n | Conjecture 5.1 | Found | Proven bound | Comments |
 |---|---|---|---|---|
 | 4–20,26 | | | | all values coincide |
 | 22 | **143** | 143 | 144 | |
