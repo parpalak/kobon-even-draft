@@ -20,17 +20,17 @@ This lowers the bound above by one exactly when n ≡ 0 or 8 (mod 18). In partic
 
 [better-bound/EXCESS-TWO-RU.md](better-bound/EXCESS-TWO-RU.md) (in Russian) treats the next case, 3w = n + 2, which is possible only for n ≡ 4 (mod 18). It contains a draft proof that the seam then has one of four explicit forms, and a computer-assisted proof that none of them occurs for n = 22 and n = 40. The programs and the refutations for n = 22 are in [better-bound/excess-two](better-bound/excess-two); the refutations for n = 40 can be recomputed in about 15 minutes. For n = 58 the case 3w = n + 2 does occur.
 
+[better-bound/EXCESS-THREE-RU.md](better-bound/EXCESS-THREE-RU.md) (in Russian) treats 3w = n + 3, which is possible only for n ≡ 6 (mod 18). It describes the five possible forms of the seam and gives a computer-assisted proof that none of them occurs for n = 24. The programs and refutations are in the same directory. It also contains a draft proof, without a computer, that 3w ≥ n + 4 for even n ≥ 10 if there is a vertex of multiplicity at least four. For n = 42 and n = 60 the case 3w = n + 3 does occur.
+
 Together, for even n ≥ 4 and arbitrary multiplicities:
 
 ```math
 a_3 \le \begin{cases}
 \left\lfloor \dfrac{n(3n-7)}{9} \right\rfloor, & n = 4, 6, 8, \\[2ex]
-\left\lfloor \dfrac{n(3n-7)-2}{9} \right\rfloor - 1, & n = 22, 40, \\[2ex]
+\left\lfloor \dfrac{n(3n-7)-2}{9} \right\rfloor - 1, & n = 22, 24, 40, \\[2ex]
 \left\lfloor \dfrac{n(3n-7)-2}{9} \right\rfloor, & \text{all other even } n \ge 10.
 \end{cases}
 ```
-
-For n = 24 the value 173 is excluded by the same method, that is, a₃ ≤ 172; this proof is not written up yet and is not included in the formula.
 
 ## Counterexamples to Conjecture 5.1
 
@@ -42,7 +42,7 @@ The arrangements in [counterexamples](counterexamples) were obtained by enumerat
 |---|---|---|---|---|
 | 4–20,26 | | | | all values coincide |
 | 22 | **143** | 143 | **143** | a line added to a perfect arrangement of 21; the bound is [computer-assisted](better-bound/excess-two) |
-| 24 | **172** | 172 | 173 | a line added to a perfect arrangement of 23; 173 is excluded by computation, not written up yet |
+| 24 | **172** | 172 | **172** | a line added to a perfect arrangement of 23; the bound is [computer-assisted](better-bound/excess-two) |
 | 28 | 238 | [239](counterexamples/28.txt) | **239** | 872 arrangements; 848 have non-stretchability certificates ([28-bfp](counterexamples/28-bfp), checked by [verify_bfp.py](counterexamples/verify_bfp.py)), 24 are open |
 | 30 | 275 | [276](counterexamples/30.txt) | **276** | 181256 arrangements: [30.zip](counterexamples/30.zip) |
 | 32 | 315 | [316](counterexamples/32.txt) | **316** | |
@@ -64,7 +64,7 @@ The arrangements in [counterexamples](counterexamples) were obtained by enumerat
 | 64 | 1312 | [1315](counterexamples/64.txt) | **1315** | |
 | 66 | 1397 | [1400](counterexamples/66.txt) | **1400** | |
 
-Given the draft proofs and the computations above, the maximum for pseudolines is determined for all even n ≤ 66 except n = 24, where the exclusion of 173 is not published yet.
+Given the draft proofs and the computations above, the maximum for pseudolines is determined for all even n ≤ 66.
 
 ## Series 20 → 38 → 74 → ...
 
