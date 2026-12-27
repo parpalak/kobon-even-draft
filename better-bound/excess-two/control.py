@@ -1,10 +1,14 @@
-"""Positive control: the word with a3 = 501 at n = 40.
+"""Positive control: the words with a3 = 501 at n = 40 and a3 = 555 at n = 42.
 
-Its own placement (3 pairs, 11 braces) goes through the same patterns and the
+    python3 control.py [--n 40|42]
+
+The placement of the word (3 pairs and 11 braces for 40, 6 pairs and 3 braces
+for 42, where 3w - n = 3) goes through the same patterns and the
 same formula. The signs of all triples and all triangles are fixed to those of
 the word. The formula must accept it, and reject it once any single triangle is
 dropped.
 """
+import argparse
 from collections import defaultdict
 import itertools
 from pathlib import Path
@@ -14,7 +18,6 @@ from pysat.solvers import Solver
 from formula import formula
 from patterns import SIZES, canonical, expected, text
 
-N = 40
 KIND = {(4, 6): 'A', (2, 2): 'F'}
 
 
@@ -170,10 +173,13 @@ def labelled(word, n, f):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--n', type=int, default=40, choices=(40, 42))
+    N = parser.parse_args().n
     word = [(int(t.rstrip('*')), 3 if t.endswith('*') else 2)
-            for t in (Path(__file__).parents[2]/'counterexamples/40.txt').read_text().split()]
+            for t in (Path(__file__).parents[2]/'counterexamples'/f'{N}.txt').read_text().split()]
     info = analyse(word, N)
-    assert info['a3'] == 501 and not info['internal'] and not info['off']
+    assert info['a3'] == {40: 501, 42: 555}[N] and not info['internal'] and not info['off']
     parts = []
     for c in info['comps']:
         if c['short']:

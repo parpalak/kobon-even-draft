@@ -1,4 +1,7 @@
-"""Windows and rows of the components listed by maps.cpp (Section 4.4)."""
+"""Windows and rows of the components listed by maps.cpp.
+
+Section 4.4 of EXCESS-TWO-RU.md, Sections 4 and 5 of EXCESS-THREE-RU.md.
+"""
 from collections import Counter, defaultdict
 from itertools import combinations, permutations, product
 import json
@@ -24,6 +27,8 @@ ROWS = {
     "G": (("end", 0, "2", False), ("end", 1, "23", True),
           ("end", 2, "10", True), ("end", 3, "1", False)),
 }
+
+LIBRARY = {(8, 10): 'long_rows.json', (6, 6): 'neutral_rows.json'}
 
 
 class Map:
@@ -278,6 +283,33 @@ def resolutions(m, paths, lab):
         yield list(m.resolve(paths,lab,dict(zip(phases,values))))
 
 
+def return_arc(m, w, stats):
+    """Section 4 of EXCESS-THREE-RU.md: no window with Q = 10, |R| = 12 survives."""
+    paths, lab, slots, rays, hits, extra = w
+    rim = m.boundary(slots[0])
+    join = [i for i, h in enumerate(rim) if h not in slots]
+    if not join:
+        # Two rays of an antipodal corner (i,i+1), i even, already meet in C.
+        assert any(i in rays and i+1 in rays and (i, i+1) in hits for i in range(0, 12, 2))
+        stats['antipode'] += 1
+        return
+    i, j = join
+    a, b, inside = rim[i], rim[j], rim[i+1:j]
+    if m.tips[a] not in inside or m.tips[b] not in inside:
+        stats['tip'] += 1
+        return
+    x = lab[a]
+    assert lab[b] == x
+    met = [lab[h] for h in inside]
+    met += [v for pair in hits if x in pair for v in pair if v != x]
+    met += [lab[t] for h, t in m.tips.items() if lab[h] == x and h not in (a, b)]
+    if x in met or len(met) != len(set(met)):
+        stats['repeat'] += 1
+        return
+    assert x in rays and set(met) == set(range(12))-{x}
+    stats['partner'] += 1
+
+
 def cover(m, w, q, r, lib):
     paths,lab,slots,rays,hits,extra=w
     if q==4:
@@ -312,7 +344,7 @@ def cover(m, w, q, r, lib):
     raise ValueError(('uncovered',q,r,rows,order))
 
 
-def library(q):
+def library(q, r):
     if q==4:
         ret={}
         for kind in 'AB':
@@ -324,16 +356,19 @@ def library(q):
                 rows.append((a,op=='end',[int(x) if x!='x' else x for x in word],bits))
             ret[key(rows,tuple(range(6)))]=kind
         return ret
-    lib=json.loads(Path(__file__).with_name('long_rows.json').read_text())
+    lib=json.loads(Path(__file__).with_name(LIBRARY[q, r]).read_text())
     return {read_entry(t):name for name,t in lib.items()}
 
 
 def verify(lines,q,r):
-    lib=library(q) if (q,r) in {(4,6),(8,10)} else {}
+    lib=library(q,r) if (q,r)==(4,6) or (q,r) in LIBRARY else {}
     stats,used=Counter(maps=0, window=0),set()
     for line in lines:
         stats['maps']+=1
         m=Map(line)
         for w in windows(m,r,stats):
-            used.update(cover(m,w,q,r,lib))
+            if (q,r)==(10,12):
+                return_arc(m,w,stats)
+            else:
+                used.update(cover(m,w,q,r,lib))
     return dict(stats),sorted(used)

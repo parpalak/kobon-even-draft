@@ -1,18 +1,27 @@
-"""Compositions, placements and patterns (Sections 4.1-4.3 and 5)."""
+"""Compositions, placements and patterns.
+
+Sections 4.1-4.3 and 5 of EXCESS-TWO-RU.md, Section 6 of EXCESS-THREE-RU.md.
+"""
 from functools import lru_cache
 from itertools import permutations, product
 import json
 from pathlib import Path
 
-from windows import ROWS, consistent
+from windows import LIBRARY, ROWS, consistent
 
-# Q and |R| of a component; X is the component with Q = 8, |R| = 10.
-SIZES = {'A': (4, 6), 'B': (4, 6), 'F': (2, 2), 'G': (4, 4), 'X': (8, 10)}
+# Q and |R| of a component. X and Y have rows in long_rows.json and neutral_rows.json.
+SIZES = {'A': (4, 6), 'B': (4, 6), 'F': (2, 2), 'G': (4, 4), 'X': (8, 10), 'Y': (6, 6)}
+
+LONG = 'XY'
 
 
 def families(n):
-    """The four rows of Theorem 1. A stands for a pair or a single."""
-    assert n % 18 == 4 and n >= 22
+    """The rows of Theorem 1 for 3w - n = 2 and 3. A stands for a pair or a single."""
+    assert n % 18 in (4, 6) and n >= 22
+    if n % 18 == 6:
+        m = n//6
+        return {'I': 'A'*(m-1)+'FFF', 'II': 'A'*(m-1)+'GF', 'III': 'X'+'A'*(m-2)+'F',
+                'IV': 'Y'+'A'*(m-1), 'V': 'A'*m+'F'}
     m = (n-4)//6
     return {'I': 'A'*m+'FF', 'II': 'A'*m+'G', 'III': 'X'+'A'*(m-1), 'IV': 'A'*(m+1)}
 
@@ -83,7 +92,7 @@ def expected(n,parts,lib):
     fixed=[[end(i,(i+1)%n) for i in corners]+[end(i+1,i%n) for i in corners]]
     groups=[]
     for t,a in parts:
-        if t == 'X':
+        if t in LONG:
             assert a==0
             groups.append(lib[t])
             continue
@@ -120,8 +129,8 @@ def expected(n,parts,lib):
         yield norm(fixed+list(selection))
 
 
-def templates(n):
-    lib=json.loads(Path(__file__).with_name('long_rows.json').read_text())
+def templates(n, t):
+    lib=json.loads(Path(__file__).with_name(LIBRARY[SIZES[t]]).read_text())
     for item in lib.values():
         row=[]
         for j in range(item['nfree']):
@@ -140,7 +149,7 @@ def templates(n):
 
 def canonical(n, parts):
     # The rotation puts one of the windows at zero. No reflection.
-    if parts[0][0] == 'X':
+    if parts[0][0] in LONG:
         return parts
     return min(tuple(sorted((t, (x-a) % (2*n)) for t, x in parts)) for _, a in parts)
 
@@ -149,6 +158,8 @@ def placements(n, tiles):
     """All placements on the 2n ends whose projection covers the n labels."""
     width = sum(SIZES[t][1] for t in tiles)
     result = set()
+    if width > n and 'F' in tiles:
+        return overlapped(n, tiles)
     for order in set(permutations(tiles[1:])):
         order = (tiles[0],)+order
         # Overlap only concerns equal windows of length six. Sorted starts in
@@ -156,6 +167,37 @@ def placements(n, tiles):
         for defect in product(range(width-n+1), repeat=len(order)):
             if sum(defect) == width-n:
                 add_lifts(result, n, order, defect)
+    return sorted(result)
+
+
+def overlapped(n, tiles):
+    """Blocks and one brace, 2 labels covered twice (Section 6)."""
+    assert tiles == 'A'*(len(tiles)-1)+'F'
+    blocks, result = len(tiles)-1, set()
+
+    def gaps(k, total):
+        if k == 1:
+            yield (total,)
+            return
+        for g in range(total+1):
+            for rest in gaps(k-1, total-g):
+                yield (g,)+rest
+
+    # Disjoint windows of blocks on the circle of 2n ends, the first one at 0.
+    for gap in gaps(blocks, 2*n-6*blocks):
+        starts = [0]
+        for g in gap[:-1]:
+            starts.append(starts[-1]+6+g)
+        labels = {a % n for b in starts for a in range(b, b+6)}
+        if len(labels) < n-2:
+            continue
+        ends = {a for b in starts for a in (b, b+5)}
+        # The brace may lie inside a window of a block, but not on its rays.
+        for f in range(2*n):
+            pair = {f, (f+1) % (2*n)}
+            if not pair & ends and len(labels | {x % n for x in pair}) == n:
+                result.add(min(tuple(sorted([('A', (x-a) % (2*n)) for x in starts]
+                                            + [('F', (f-a) % (2*n))])) for a in starts))
     return sorted(result)
 
 
@@ -172,7 +214,7 @@ def add_lifts(result, n, order, defect):
 
 
 def patterns(n, tiles):
-    lib = {'X': list(templates(n))} if 'X' in tiles else {}
+    lib = {t: list(templates(n, t)) for t in LONG if t in tiles}
     rows = set()
     for parts in placements(n, tiles):
         assert all(a+SIZES[t][1] <= 2*n for t, a in parts)

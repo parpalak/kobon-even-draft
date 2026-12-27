@@ -1,5 +1,6 @@
-// Enumerates the seam components of Section 4.4 of EXCESS-TWO-RU.md.
-// Usage: maps Q R, with (Q,R) = (8,10), (4,6) or (6,8).
+// Enumerates the seam components of Section 4.4 of EXCESS-TWO-RU.md and of
+// Sections 4 and 5 of EXCESS-THREE-RU.md.
+// Usage: maps Q R, with (Q,R) = (8,10), (4,6), (6,8), (10,12) or (6,6).
 // Output: one rotation system per line. A vertex is written as its cyclic word
 // of half-edges (D double, S single, U unused or ray) followed by the partner
 // of each half-edge: 6*vertex+position, -1 for a free S, -2 for a ray.

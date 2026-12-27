@@ -1,0 +1,42 @@
+{
+  "I": {
+    "patterns": 108,
+    "input": "8f2deee73299592718dc4fddfda72c2b3a83b195d9ae0d1788f29f3d16d23082",
+    "variables": 10752,
+    "clauses": 438909,
+    "steps": 15117,
+    "sha256": "6b371a4912bfd604ce890f980967835ce8c44ec3933a6f3b75c34398fdabbc0c"
+  },
+  "II": {
+    "patterns": 64,
+    "input": "bb4b8f89a868caeed09ac85f6f14ed471f1b57c6745bae12cab390ae113afbf3",
+    "variables": 10404,
+    "clauses": 432853,
+    "steps": 7238,
+    "sha256": "8f6ca5747db8cbda7def7c113ba97a058ec294cfdc8b22b78d78e1949499c122"
+  },
+  "III": {
+    "patterns": 1584,
+    "input": "243f3d38405d4e81284ca7e7575cea55bd654fc0d0e2a5207ce8c1cd60abd602",
+    "variables": 15601,
+    "clauses": 521201,
+    "steps": 5385,
+    "sha256": "0d2044edfed6112cf033e253f228b2cf9297f8a2f1720bc7e4f3a526518491a7"
+  },
+  "IV": {
+    "patterns": 192,
+    "input": "92922a6bfaa88460d1ed62a8b12b8887dd3d90e35e8f99404f0ad805c2277689",
+    "variables": 41724,
+    "clauses": 1199557,
+    "steps": 2144,
+    "sha256": "151ba9d7d81a64b4657114af6cade376c6bc1d9c4ff08b257130cd2e2883774a"
+  },
+  "V": {
+    "patterns": 160,
+    "input": "2891791130350f56259c6d96b41a38009b09be2adcfc5e2e6ca3ec804674ad3d",
+    "variables": 13124,
+    "clauses": 481416,
+    "steps": 4331,
+    "sha256": "ab8bd1b4285631ff0f2adb5b73b92e42a1af267a20b3badea7ab2914d0ebb208"
+  }
+}
