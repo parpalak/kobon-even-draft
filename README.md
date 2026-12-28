@@ -18,6 +18,8 @@ a₃ ≤ ⌊(n(3n − 7) − 2)/9⌋.
 
 This lowers the bound above by one exactly when n ≡ 0 or 8 (mod 18). In particular, the case 3w = n is impossible for n ≥ 10.
 
+For n = 26 (at most 204 triangles) the final cases were excluded independently by Youngjun Cho with SAT solving: https://github.com/mukgore/kobon-26-lines. That result relies on the same draft MANUSCRIPT-RU.md, so it does not check the common part.
+
 [better-bound/EXCESS-TWO-RU.md](better-bound/EXCESS-TWO-RU.md) (in Russian) treats the next case, 3w = n + 2, which is possible only for n ≡ 4 (mod 18). It contains a draft proof that the seam then has one of four explicit forms, and a computer-assisted proof that none of them occurs for n = 22 and n = 40. The programs and the refutations for n = 22 are in [better-bound/excess-two](better-bound/excess-two); the refutations for n = 40 can be recomputed in about 15 minutes. For n = 58 the case 3w = n + 2 does occur.
 
 [better-bound/EXCESS-THREE-RU.md](better-bound/EXCESS-THREE-RU.md) (in Russian) treats 3w = n + 3, which is possible only for n ≡ 6 (mod 18). It describes the five possible forms of the seam and gives a computer-assisted proof that none of them occurs for n = 24. The programs and refutations are in the same directory. It also contains a draft proof, without a computer, that 3w ≥ n + 4 for even n ≥ 10 if there is a vertex of multiplicity at least four. For n = 42 and n = 60 the case 3w = n + 3 does occur.
