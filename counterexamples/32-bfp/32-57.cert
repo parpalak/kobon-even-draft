@@ -1,0 +1,12 @@
+# Biquadratic final polynomial for line 57 of 32.txt: elements 0..31 = wires, 32 = infinity.
+# Row: lam x a b c d i (strict) or mu x a b c d = (equality at a triple point); see verify_bfp.py.
+# Transported from obstruction 9:1 of pseudoline-algorithms/combinatorics/npfilter (9-1.cert) along the copy f=6,13,0,21,32,11,31,7,20.
+1 13 0 32 11 31 0
+1 0 13 32 11 20 1
+1 0 11 31 7 20 2
+1 21 6 0 32 31 1
+1 32 6 0 21 20 2
+1 32 6 31 7 20 0
+1 31 6 13 32 11 2
+1 31 6 0 21 11 1
+1 7 0 32 31 20 2
