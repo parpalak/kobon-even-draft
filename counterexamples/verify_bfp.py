@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Exact check of biquadratic final polynomials (Bokowski-Richter) for pseudoline words.
 
-Usage: verify_bfp.py WORDS CERTS
+Usage: verify_bfp.py WORDS CERTS [--allow-missing]
+By default every word must have a valid certificate. For a partial collection
+(e.g. 28-bfp) use --allow-missing. Invalid certificates always fail.
 WORDS: one word per line (wiring-diagram generators, g* = three wires crossing at one point).
 CERTS: a directory or a .zip with files <prefix>-<L>.cert, the certificate of line L of WORDS.
 
@@ -18,6 +20,7 @@ every bracket, the sum of weights over big (or P) terms where it occurs equals t
 (or Q) terms, and there is a strict row. Multiplying all rows then gives a product of positive
 brackets that is both equal to and strictly greater than itself, so no realization exists.
 """
+import argparse
 import itertools
 import os
 import sys
@@ -28,6 +31,8 @@ def chirotope(word):
     letters = []
     for t in word.split():
         g = t.rstrip('*')
+        if not g.isdecimal():
+            raise ValueError('invalid generator')
         letters.append((int(g), 2 + len(t) - len(g)))
     n = max(g + m for g, m in letters)
     level, time = list(range(n)), {}
@@ -77,7 +82,7 @@ def check(chi, k, rows):
             big, small = (nz[0], nz[1]) if sg[nz[0]] > 0 else (nz[1], nz[0])
         else:
             odd = [j for j in nz if sg.count(sg[j]) == 1]
-            if len(nz) != 3 or len(odd) != 1 or i == odd[0] or lam <= 0:
+            if i not in (0, 1, 2) or len(nz) != 3 or len(odd) != 1 or i == odd[0] or lam <= 0:
                 return f'row {lam} {x} {a} {b} {c} {d} {i}: not a valid strict row'
             big, small = odd[0], i
             strict += 1
@@ -116,11 +121,20 @@ def certificates(path):
 
 
 def main():
-    words_path, certs_path = sys.argv[1:3]
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('words_path')
+    parser.add_argument('certs_path')
+    parser.add_argument('--allow-missing', action='store_true')
+    args = parser.parse_args()
+    words_path, certs_path = args.words_path, args.certs_path
     words = [l.strip() for l in open(words_path) if l.strip() and not l.startswith('#')]
+    if not words:
+        sys.exit('empty list of words')
     valid, bad = set(), 0
     for name, text in certificates(certs_path):
         L = int(os.path.basename(name)[:-5].rsplit('-', 1)[1])
+        if not 1 <= L <= len(words):
+            sys.exit(f'{name}: invalid word number {L}')
         k, chi = chirotope(words[L - 1])
         err = check(chi, k, read_rows(text))
         if err:
@@ -131,7 +145,7 @@ def main():
     rest = [L for L in range(1, len(words) + 1) if L not in valid]
     print(f'words {len(words)}, valid certificates {len(valid)}, invalid {bad}, '
           f'without certificate {len(rest)}: {" ".join(map(str, rest))}')
-    sys.exit(1 if bad else 0)
+    sys.exit(1 if bad or (rest and not args.allow_missing) else 0)
 
 
 if __name__ == '__main__':

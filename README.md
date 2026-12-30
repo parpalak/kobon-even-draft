@@ -74,6 +74,14 @@ The arrangements in [counterexamples](counterexamples) were obtained by enumerat
 
 Given the draft proofs and the computations above, the maximum for pseudolines is determined for all even n ≤ 66.
 
+## All optimal arrangements for n = 32
+
+[32/CLASSIFICATION-RU.md](32/CLASSIFICATION-RU.md) (in Russian) contains a computer-assisted draft proof that the 248 arrangements of [32.txt](counterexamples/32.txt) are all arrangements of 32 pseudolines with 316 triangles, up to isomorphism (E-classes). All of them have non-stretchability certificates, and 315 triangles are attained by straight lines ([arXiv:2611.03096](https://arxiv.org/abs/2611.03096), Appendix B). Hence K(32) = 315 for lines, while the maximum for pseudolines is 316.
+
+The proof starts from the fifteen possible forms of the seam in [better-bound/EXCESS-FOUR-RU.md](better-bound/EXCESS-FOUR-RU.md). The programs are in [32/search](32/search): one command repeats the whole search (about 20 hours of processor time, it runs in parallel and can be continued after an interruption), and the same programs are tested on n = 14 in less than a minute. To compare E-classes, build `sorter` from [commit `6f382849388e1815f2a1cc7762f1f738ec9e853a`](https://github.com/parpalak/nonsimple-arrangements/commit/6f382849388e1815f2a1cc7762f1f738ec9e853a). The complete run used an earlier version of the search programs. A full rerun with the published code is pending (Section 7).
+
+The certificate checker requires a certificate for each word by default. For the partial collection at n = 28, run `python3 verify_bfp.py 28.txt 28-bfp --allow-missing` in `counterexamples`.
+
 ## Series 20 → 38 → 74 → ...
 
 The draft [20/20-38-74-even-series.md](20/20-38-74-even-series.md) (in Russian, with verification scripts in [20](20)) gives arrangements of N = 18·2^t + 2 lines (20, 38, 74, …) with four triple points and (N(N − 5/2) + 1)/3 triangles, so straight lines attain the value ⌊N(N − 2)/3⌋ − ⌊N/6⌋ of Conjecture 5.1; N = 20 and 38 are checked in exact interval arithmetic, and for larger N an idea of the proof is given.
