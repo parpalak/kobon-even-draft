@@ -76,7 +76,7 @@ Given the draft proofs and the computations above, the maximum for pseudolines i
 
 ## All optimal arrangements for n = 32
 
-[32/CLASSIFICATION-RU.md](32/CLASSIFICATION-RU.md) (in Russian) contains a computer-assisted draft proof that the 248 arrangements of [32.txt](counterexamples/32.txt) are all arrangements of 32 pseudolines with 316 triangles, up to isomorphism (E-classes). All of them have non-stretchability certificates, and 315 triangles are attained by straight lines ([arXiv:2611.03096](https://arxiv.org/abs/2611.03096), Appendix B). Hence K(32) = 315 for lines, while the maximum for pseudolines is 316.
+[32/CLASSIFICATION-RU.md](32/CLASSIFICATION-RU.md) (in Russian) contains a computer-assisted draft proof that the 248 arrangements of [32.txt](counterexamples/32.txt) are all arrangements of 32 pseudolines with 316 triangles, up to isomorphism (E-classes). All of them have non-stretchability certificates, and 315 triangles are attained by straight lines ([arXiv:2611.03096](https://arxiv.org/abs/2611.03096), Appendix B, Table B.2 and Figure B.9). Hence K(32) = 315 for lines, while the maximum for pseudolines is 316.
 
 The proof starts from the fifteen possible forms of the seam in [better-bound/EXCESS-FOUR-RU.md](better-bound/EXCESS-FOUR-RU.md). On 31 December 2026, the [search programs](32/search) at commit `c9988c4` completed the full run. All 33,644 inputs were processed. The 256 leaves passed verification and gave exactly the 248 E-classes in the catalogue. The [summary](32/data/summary-32.txt) gives counts and SHA-256 checksums for each of the fifteen sets.
 
